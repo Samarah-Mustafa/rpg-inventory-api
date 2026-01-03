@@ -2,9 +2,10 @@
   "name": "rpg-inventory-api",
   "version": "1.0.0",
   "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+  "type": "module",
+ "scripts": {
+  "dev": "nodemon --exec node --loader ts-node/esm src/server.ts"
+},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Samarah-Mustafa/rpg-inventory-api.git"
