@@ -10,6 +10,11 @@ export class ItemController {
             // Desestrutura os dados que vieram do corpo da requisição (JSON)
             const { nome, tipo, raridade, peso, preco }: Item = req.body;
 
+            // Validação básica: Garante que campos obrigatórios não sejam nulos ou vazios
+            if (!nome || !tipo || !raridade) {
+                return res.status(400).json({ error: 'Campos obrigatórios faltando: nome, tipo, raridade' });
+            }
+
             // SQL puro para inserir
             const query = `
                 INSERT INTO itens (nome, tipo, raridade, peso, preco)
@@ -23,7 +28,7 @@ export class ItemController {
             return res.status(201).json(resultado.rows[0]);
         } catch (error) {
             console.error('❌ ERRO DETALHADO:', error); // <--- ADICIONE ESTA LINHA
-            return res.status(500).json({ error: 'Erro ao criar item' });
+            return res.status(500).json({ error: 'Erro ao criar item', details: (error as any).message });
         }
     }
 
