@@ -18,7 +18,7 @@ export class ItemController {
             // SQL puro para inserir
             const query = `
                 INSERT INTO itens (nome, tipo, raridade, peso, preco)
-                VALUES ($1, $2, $3, $4, $5)
+                VALUES (?, ?, ?, ?, ?)
                 RETURNING *
             `;
             
@@ -27,7 +27,6 @@ export class ItemController {
 
             return res.status(201).json(resultado.rows[0]);
         } catch (error) {
-            console.error('❌ ERRO DETALHADO:', error); // <--- ADICIONE ESTA LINHA
             return res.status(500).json({ error: 'Erro ao criar item', details: (error as any).message });
         }
     }
@@ -48,7 +47,7 @@ export class ItemController {
             const { id } = req.params; // Pega o ID da URL (ex: /itens/1)
             const { nome, preco } = req.body; // Pega o que vai mudar
 
-            const query = 'UPDATE itens SET nome = $1, preco = $2 WHERE id = $3 RETURNING *';
+            const query = 'UPDATE itens SET nome = ?, preco = ? WHERE id = ? RETURNING *';
             const values = [nome, preco, id];
             
             const resultado = await pool.query(query, values);
@@ -67,7 +66,7 @@ export class ItemController {
     async deletarItem(req: Request, res: Response) {
         try {
             const { id } = req.params;
-            const query = 'DELETE FROM itens WHERE id = $1';
+            const query = 'DELETE FROM itens WHERE id = ?';
             await pool.query(query, [id]);
             
             return res.status(204).send(); // 204 = Sucesso sem conteúdo
